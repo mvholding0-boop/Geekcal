@@ -1,0 +1,426 @@
+/* ============================================================
+   Geekcal — hoja de estilos única
+   Paleta y tipografía en variables para tocar todo desde acá.
+   ============================================================ */
+
+:root {
+  --bg: #f5f6f8;
+  --surface: #ffffff;
+  --surface-2: #f0f2f5;
+  --border: #e2e5ea;
+  --text: #1c1f24;
+  --text-muted: #6b7280;
+  --accent: #3b6ef6;
+  --accent-soft: #e7edff;
+  --danger: #d64545;
+  --today: #fff2d6;
+  --today-border: #f0b429;
+  --radius: 12px;
+  --shadow: 0 1px 3px rgba(16, 24, 40, .06), 0 8px 24px rgba(16, 24, 40, .06);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #14161a;
+    --surface: #1c1f25;
+    --surface-2: #23272e;
+    --border: #2e333b;
+    --text: #e8eaed;
+    --text-muted: #9aa2ad;
+    --accent: #6b8dff;
+    --accent-soft: #22304f;
+    --danger: #ef6b6b;
+    --today: #3a3016;
+    --today-border: #c99a1f;
+    --shadow: 0 1px 3px rgba(0, 0, 0, .4), 0 8px 24px rgba(0, 0, 0, .3);
+  }
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: system-ui, -apple-system, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+.app {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+
+/* ---------------- Barra superior ---------------- */
+
+.topbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin-bottom: 20px;
+}
+
+.brand { display: flex; align-items: center; gap: 8px; }
+.brand-mark { font-size: 1.4rem; }
+
+.brand h1 {
+  font-size: 1.35rem;
+  margin: 0;
+  letter-spacing: -.02em;
+}
+
+.nav { display: flex; align-items: center; gap: 8px; }
+
+.month-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  margin: 0;
+  min-width: 10.5ch;
+  text-align: center;
+  text-transform: capitalize;
+}
+
+/* ---------------- Botones ---------------- */
+
+.btn {
+  font: inherit;
+  cursor: pointer;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  color: var(--text);
+  padding: 7px 12px;
+  transition: background .15s, border-color .15s, transform .05s;
+}
+
+.btn:hover { background: var(--surface-2); }
+.btn:active { transform: translateY(1px); }
+
+.btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.btn-icon {
+  width: 36px;
+  height: 36px;
+  padding: 0;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.btn-primary {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #fff;
+  font-weight: 600;
+}
+
+.btn-primary:hover { filter: brightness(1.08); background: var(--accent); }
+
+.btn-ghost { background: transparent; }
+
+/* ---------------- Layout ---------------- */
+
+.layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 330px;
+  gap: 20px;
+  align-items: start;
+}
+
+.calendar-card,
+.day-card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 16px;
+}
+
+/* ---------------- Calendario ---------------- */
+
+.weekdays,
+.grid {
+  display: grid;
+  grid-template-columns: repeat(7, minmax(0, 1fr));
+  gap: 6px;
+}
+
+.weekdays {
+  margin-bottom: 6px;
+  font-size: .75rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  text-align: center;
+}
+
+.day {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4px;
+  min-height: 84px;
+  padding: 6px;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  background: var(--surface);
+  color: var(--text);
+  overflow: hidden;
+  transition: background .15s, border-color .15s;
+}
+
+.day:hover { background: var(--surface-2); }
+
+.day:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.day.is-outside { opacity: .4; }
+
+.day.is-today {
+  background: var(--today);
+  border-color: var(--today-border);
+}
+
+.day.is-selected {
+  border-color: var(--accent);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.day-number { font-size: .85rem; font-weight: 600; }
+
+.day-events {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  width: 100%;
+  min-width: 0;
+}
+
+.chip {
+  width: 100%;
+  padding: 1px 5px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--text);
+  font-size: .7rem;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.chip-more { font-size: .68rem; color: var(--text-muted); padding-left: 5px; }
+
+/* Puntito para pantallas chicas, donde no entran los chips */
+.day-dot {
+  display: none;
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+/* ---------------- Panel del día ---------------- */
+
+.day-card-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.day-card-label {
+  margin: 0;
+  font-size: .72rem;
+  text-transform: uppercase;
+  letter-spacing: .05em;
+  color: var(--text-muted);
+}
+
+.day-card-head h3 {
+  margin: 2px 0 0;
+  font-size: 1rem;
+}
+
+/* Solo la inicial: "viernes 14 de agosto" -> "Viernes 14 de agosto" */
+.day-card-head h3::first-letter { text-transform: uppercase; }
+
+.day-card-head .btn-primary { white-space: nowrap; flex-shrink: 0; }
+
+.event-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+
+.event {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 10px;
+  border: 1px solid var(--border);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--surface-2);
+}
+
+.event-body { flex: 1; min-width: 0; }
+.event-time { font-size: .72rem; font-weight: 700; color: var(--accent); }
+.event-title { font-weight: 600; overflow-wrap: anywhere; }
+
+.event-note {
+  margin: 2px 0 0;
+  font-size: .85rem;
+  color: var(--text-muted);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+.event-actions { display: flex; gap: 4px; flex-shrink: 0; }
+
+.icon-btn {
+  font: inherit;
+  font-size: .95rem;
+  line-height: 1;
+  cursor: pointer;
+  padding: 5px;
+  border: 0;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+}
+
+.icon-btn:hover { background: var(--border); color: var(--text); }
+.icon-btn.danger:hover { color: var(--danger); }
+
+.icon-btn:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.empty-state {
+  margin: 4px 0 0;
+  font-size: .88rem;
+  color: var(--text-muted);
+}
+
+.footer {
+  margin-top: 24px;
+  text-align: center;
+  font-size: .78rem;
+  color: var(--text-muted);
+}
+
+.footer p { margin: 0; }
+
+/* ---------------- Modal ---------------- */
+
+.modal-backdrop {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(10, 12, 16, .55);
+  z-index: 50;
+}
+
+.modal-backdrop[hidden] { display: none; }
+
+.modal {
+  width: 100%;
+  max-width: 420px;
+  max-height: 90vh;
+  overflow-y: auto;
+  padding: 20px;
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: var(--shadow);
+}
+
+.modal h3 { margin: 0 0 14px; font-size: 1.1rem; }
+
+.modal label {
+  display: block;
+  margin-bottom: 4px;
+  font-size: .8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.modal .opt { font-weight: 400; text-transform: none; }
+
+.modal input,
+.modal textarea {
+  width: 100%;
+  margin-bottom: 12px;
+  padding: 9px 10px;
+  font: inherit;
+  color: var(--text);
+  background: var(--surface-2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  resize: vertical;
+}
+
+.modal input:focus,
+.modal textarea:focus {
+  outline: 2px solid var(--accent);
+  outline-offset: 0;
+  border-color: var(--accent);
+}
+
+.field-error {
+  margin: -8px 0 10px;
+  font-size: .78rem;
+  color: var(--danger);
+}
+
+.modal-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 4px;
+}
+
+/* ---------------- Responsive ---------------- */
+
+@media (max-width: 860px) {
+  .layout { grid-template-columns: minmax(0, 1fr); }
+
+  .topbar { justify-content: center; }
+  .nav { width: 100%; justify-content: center; }
+}
+
+@media (max-width: 560px) {
+  .app { padding: 14px 10px 30px; }
+
+  .calendar-card, .day-card { padding: 10px; }
+
+  .weekdays, .grid { gap: 4px; }
+
+  .day {
+    min-height: 52px;
+    align-items: center;
+    justify-content: flex-start;
+    padding: 5px 2px;
+  }
+
+  .day-number { font-size: .8rem; }
+
+  /* En mobile los chips no entran: mostramos un punto indicador */
+  .day-events { display: none; }
+  .day.has-events .day-dot { display: block; }
+
+  .month-title { font-size: 1rem; }
+}

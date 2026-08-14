@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Geekcal — calendario y agenda personal simple, sin instalar nada.">
+  <title>Geekcal — Agenda personal</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📅</text></svg>">
+</head>
+<body>
+  <div class="app">
+
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">📅</span>
+        <h1>Geekcal</h1>
+      </div>
+      <div class="nav">
+        <button type="button" class="btn btn-icon" id="prevMonth" aria-label="Mes anterior">‹</button>
+        <h2 class="month-title" id="monthTitle" aria-live="polite">—</h2>
+        <button type="button" class="btn btn-icon" id="nextMonth" aria-label="Mes siguiente">›</button>
+        <button type="button" class="btn btn-ghost" id="todayBtn">Hoy</button>
+      </div>
+    </header>
+
+    <main class="layout">
+
+      <section class="calendar-card" aria-label="Calendario del mes">
+        <div class="weekdays" aria-hidden="true">
+          <span>Lun</span><span>Mar</span><span>Mié</span><span>Jue</span>
+          <span>Vie</span><span>Sáb</span><span>Dom</span>
+        </div>
+        <div class="grid" id="calendarGrid" role="grid"></div>
+      </section>
+
+      <aside class="day-card" aria-label="Eventos del día seleccionado">
+        <div class="day-card-head">
+          <div>
+            <p class="day-card-label">Día seleccionado</p>
+            <h3 id="selectedDateTitle">—</h3>
+          </div>
+          <button type="button" class="btn btn-primary" id="addEventBtn">+ Agregar</button>
+        </div>
+        <ul class="event-list" id="eventList"></ul>
+        <p class="empty-state" id="emptyState" hidden>No hay eventos para este día. Agregá el primero.</p>
+      </aside>
+
+    </main>
+
+    <footer class="footer">
+      <p>Tus eventos se guardan en este navegador (localStorage). No se envía nada a ningún servidor.</p>
+    </footer>
+  </div>
+
+  <!-- Modal alta / edición -->
+  <div class="modal-backdrop" id="modalBackdrop" hidden>
+    <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <h3 id="modalTitle">Nuevo evento</h3>
+      <form id="eventForm" novalidate>
+        <input type="hidden" id="eventId">
+
+        <label for="eventDate">Fecha</label>
+        <input type="date" id="eventDate" required>
+
+        <label for="eventTime">Hora <span class="opt">(opcional)</span></label>
+        <input type="time" id="eventTime">
+
+        <label for="eventTitle">Título</label>
+        <input type="text" id="eventTitle" maxlength="80" placeholder="Ej: Reunión con el equipo" required>
+        <p class="field-error" id="titleError" hidden>Escribí un título para el evento.</p>
+
+        <label for="eventNote">Nota <span class="opt">(opcional)</span></label>
+        <textarea id="eventNote" rows="3" maxlength="500" placeholder="Detalles, link, dirección…"></textarea>
+
+        <div class="modal-actions">
+          <button type="button" class="btn btn-ghost" id="cancelBtn">Cancelar</button>
+          <button type="submit" class="btn btn-primary" id="saveBtn">Guardar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
